@@ -133,17 +133,18 @@ else{
  document.body.dataset.color=['red','pine','blue','gold'].includes(d.c)?d.c:'red';
  $('tagname').textContent=to||'You';$('tagname').setAttribute('font-size',Math.min(23,150/Math.max(1,(to||'You').length)));
  $('hello').textContent=(to?to+', you':'You')+' have a gift'+(from?' from '+from:'')+'.';
- $('lead').textContent='Merry Christmas'+(to?', '+to:'')+'! You’re getting';
- $('giftname').textContent=s('g',90);$('msg').textContent=s('m',600);$('from').textContent=from;
+ const said=/merry christmas/i.test(s('m',600)),sig=t=>{$('from').hidden=!from||String(t).toLowerCase().includes(from.toLowerCase())};
+ $('lead').textContent=said?(to?to+', you’re getting':'You’re getting'):'Merry Christmas'+(to?', '+to:'')+'! You’re getting';
+ $('giftname').textContent=s('g',90);$('msg').textContent=s('m',600);$('from').textContent=from;sig(s('m',600));
  $('when').textContent=s('w',80);$('when').hidden=!d.w;$('msg').hidden=!d.m;
  const opts=Array.isArray(d.o)?d.o.filter(x=>x&&x.g).slice(0,3):[];
  $('art').innerHTML=Object.hasOwn(ART,d.a)?ART[d.a]:ART.star;
  if(opts.length>1){
-  const hello='Merry Christmas'+(to?', '+to:'')+'!',head=s('g',90)||'Choose your adventure';
+  const hello=said?(to?to+', it’s up to you':'It’s up to you'):'Merry Christmas'+(to?', '+to:'')+'!',head=s('g',90)||'Choose your adventure';
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const show=a=>{$('art').innerHTML=Object.hasOwn(ART,a)?ART[a]:ART.star};
   const menu=()=>{$('lead').textContent=hello;$('giftname').textContent=head;$('opts').hidden=false;
-   $('picked').hidden=$('tell').hidden=$('other').hidden=true;$('msg').textContent=s('m',600);$('msg').hidden=!d.m;
+   $('picked').hidden=$('tell').hidden=$('other').hidden=true;$('msg').textContent=s('m',600);$('msg').hidden=!d.m;sig(s('m',600));
    $('art').classList.remove('pop');show(Object.hasOwn(ART,d.a)?d.a:'cards')};
   opts.forEach((x,i)=>{
    if(i)$('opts').append(el('p','or','or'));
@@ -152,7 +153,7 @@ else{
    const tx=el('span');tx.append(el('b',null,String(x.h||x.g).slice(0,40)));if(x.s)tx.append(el('small',null,String(x.s).slice(0,60)));
    b.append(ic,tx);
    b.onclick=()=>{pick=String(x.g).slice(0,90);$('opts').hidden=true;$('lead').textContent='You chose';$('giftname').textContent=pick;
-    $('msg').textContent=String(x.m||d.m||'').slice(0,600);$('msg').hidden=!$('msg').textContent;show(x.a);
+    $('msg').textContent=String(x.m||'').slice(0,600);$('msg').hidden=!$('msg').textContent;sig($('msg').textContent);show(x.a);
     $('picked').textContent='Let '+(from||'them')+' know, and it\u2019s yours.';$('picked').hidden=false;$('tell').hidden=!navigator.share;$('other').hidden=false;
     if(!calm){$('art').classList.remove('pop');void $('art').getBoundingClientRect();$('art').classList.add('pop');burst()}
     scrollTo({top:0,behavior:calm?'auto':'smooth'});$('giftname').focus({preventScroll:true})};
