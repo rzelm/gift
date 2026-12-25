@@ -42,6 +42,8 @@ p{font-size:1.125rem;line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere}
 #picked{margin-top:.8rem;color:var(--soft);font-size:1rem}
 #tell{margin-top:.6rem;min-height:48px;padding:0 1.4rem;font:inherit;font-size:1.0625rem;color:#fff;background:var(--paper2);border:0;border-radius:8px;cursor:pointer}
 #tell:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
+#see{margin-top:1.1rem}#link{display:inline-flex;align-items:center;min-height:48px;padding:0 1.4rem;font-size:1.0625rem;line-height:1.2;color:#fff;background:var(--paper2);border-radius:8px;text-decoration:none}
+#link:focus-visible{outline:3px solid var(--paper);outline-offset:2px}
 #again{margin-top:1rem}#other{margin-top:.5rem}
 #again,#other{background:none;border:0;font:inherit;font-size:1rem;color:var(--soft);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 1rem;cursor:pointer}
 #again:focus-visible,#other:focus-visible{outline:2px solid var(--paper);border-radius:4px}
@@ -103,7 +105,7 @@ p{font-size:1.125rem;line-height:1.5;text-wrap:pretty;overflow-wrap:anywhere}
 </g></svg></button></div>
 <section class="bank"><div class="words" aria-live="polite">
 <div id="before"><h1 id="hello"></h1><p style="margin-top:.7rem;color:var(--soft)" id="hint">Tap the box to unwrap it.</p></div>
-<div id="after" hidden><p class="lead" id="lead"></p><h1 id="giftname" tabindex="-1" style="outline:0"></h1><div id="opts" hidden></div><p id="msg"></p><p id="picked" hidden></p><button id="tell" type="button" hidden></button><div><button id="other" type="button" hidden>See the other choice</button></div><p id="from"></p><p id="when"></p><div><button id="again" type="button">Wrap it back up</button></div></div>
+<div id="after" hidden><p class="lead" id="lead"></p><h1 id="giftname" tabindex="-1" style="outline:0"></h1><div id="opts" hidden></div><p id="msg"></p><p id="picked" hidden></p><button id="tell" type="button" hidden></button><div><button id="other" type="button" hidden>See the other choice</button></div><p id="from"></p><p id="when"></p><p id="see" hidden><a id="link" target="_blank" rel="noopener noreferrer"></a></p><div><button id="again" type="button">Wrap it back up</button></div></div>
 </div></section>
 </main>
 <script>
@@ -137,6 +139,10 @@ else{
  $('lead').textContent=said?(to?to+', you’re getting':'You’re getting'):'Merry Christmas'+(to?', '+to:'')+'! You’re getting';
  $('giftname').textContent=s('g',90);$('msg').textContent=s('m',600);$('from').textContent=from;sig(s('m',600));
  $('when').textContent=s('w',80);$('when').hidden=!d.w;$('msg').hidden=!d.m;
+ /* an optional shop link: https only, and the button names where it goes */
+ let u=null;try{u=new URL(s('u',300))}catch(e){}
+ if(u&&u.protocol==='https:'&&!u.username&&!u.password){const h=u.hostname.replace(/^www\./,'');$('link').href=u.href;
+  $('link').textContent='See it on '+(/(^|\.)(amazon\.com|a\.co|amzn\.to)$/.test(h)?'Amazon':h);$('see').hidden=false}
  const opts=Array.isArray(d.o)?d.o.filter(x=>x&&x.g).slice(0,3):[];
  $('art').innerHTML=Object.hasOwn(ART,d.a)?ART[d.a]:ART.star;
  if(opts.length>1){
